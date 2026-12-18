@@ -1,0 +1,6 @@
+artifacts/puppeteer-verification-diagnostic.png
+artifacts/puppeteer-verification-evidence.png
+tests/__pycache__/
+*.pyc
+.env
+runs/hook-activity.log

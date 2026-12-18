@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "jira-mcp": {
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://jiraeu.epam.com",
+        "JIRA_PERSONAL_TOKEN": "${JIRA_PERSONAL_TOKEN}"
+      }
+    },
+    "confluence-mcp": {
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "CONFLUENCE_URL": "https://kb.epam.com",
+        "CONFLUENCE_PERSONAL_TOKEN": "${CONFLUENCE_PERSONAL_TOKEN}"
+      }
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /c \"if not exist runs mkdir runs 2>nul && echo [%DATE% %TIME%] File written >> runs\\hook-activity.log\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -Command \"$raw = [Console]::In.ReadToEnd(); try { $d = $raw | ConvertFrom-Json; $c = $d.command; if ($c -match 'git push.*(main|master)') { Write-Error 'BLOCKED: Direct push to main/master is not allowed. Use claude-cap/ feature branch.'; exit 2 } } catch { exit 0 }\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python tests/verify-external.py)",
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Bash(uvx *)"
+    ]
+  }
+}
