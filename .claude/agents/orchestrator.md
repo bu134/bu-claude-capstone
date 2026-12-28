@@ -95,7 +95,8 @@ After Phase 8 finishes:
 1. Set `Completed` timestamp in run log
 2. Update `pipeline-status.md` overall status to ✅ COMPLETE
 3. Mark all 9 Tasks as `completed`
-4. Write a project memory entry with:
+4. **Invoke token-counter-agent** — delegate with no extra context. It reads artifacts/ and src/ itself and appends the Token Usage section to pipeline-status.md.
+5. Write a project memory entry with:
    - Run ID and timestamp
    - JIRA story key
    - Traceability Artifact URL (from Phase 6)
